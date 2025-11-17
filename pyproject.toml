@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-rag-chatbot"
+version = "1.0.0"
+description = "LLMとRAGを活用した大規模チャットボットプラットフォーム"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "httpx>=0.28.0",
+    "chromadb>=0.5.0",
+    "faiss-cpu>=1.9.0",
+    "sentence-transformers>=3.3.0",
+    "transformers>=4.46.0",
+    "torch>=2.5.0",
+    "tiktoken>=0.8.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "rouge-score>=0.1.2",
+    "nltk>=3.9.0",
+    "streamlit>=1.40.0",
+    "python-multipart>=0.0.12",
+    "aiofiles>=24.1.0",
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13",
+    "httpx>=0.28.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "RUF"]
+allowed-confusables = ["\u30ce"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
