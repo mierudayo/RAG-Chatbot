@@ -14,7 +14,6 @@ from src.rag.context_builder import ContextBuilder
 from src.rag.pipeline import RAGPipeline
 from src.rag.reranker import CrossEncoderReranker
 from src.rag.retriever import VectorRetriever
-from src.repositories.document_repository import InMemoryDocumentRepository
 from src.services.chat_service import ChatService
 from src.services.document_service import DocumentService
 from src.services.embedding_service import EmbeddingService
@@ -33,8 +32,8 @@ def get_app_settings() -> AppSettings:
 def _create_vector_store(settings: AppSettings) -> BaseVectorStore:
     """設定に基づいてベクトルストアを生成する。"""
     if settings.vector_store_type == VectorStoreType.CHROMA:
-        return ChromaVectorStore(persist_directory=str(settings.chroma_persist_dir))
-    return FAISSVectorStore(index_directory=str(settings.faiss_index_dir))
+        return ChromaVectorStore(persist_dir=str(settings.chroma_persist_dir))
+    return FAISSVectorStore(index_dir=str(settings.faiss_index_dir))
 
 
 class ServiceContainer:
@@ -97,12 +96,10 @@ class ServiceContainer:
                 chunk_size=self._settings.rag_chunk_size,
                 chunk_overlap=self._settings.rag_chunk_overlap,
             )
-            doc_repo = InMemoryDocumentRepository()
             self._document_service = DocumentService(
                 chunker=chunker,
                 embedding_service=self.embedding_service,
                 vector_store=self.vector_store,
-                document_repository=doc_repo,
             )
         return self._document_service
 
@@ -112,7 +109,6 @@ class ServiceContainer:
         if self._chat_service is None:
             retriever = VectorRetriever(
                 vector_store=self.vector_store,
-                embedding_service=self.embedding_service,
                 top_k=self._settings.rag_top_k,
             )
             reranker = (
@@ -124,10 +120,11 @@ class ServiceContainer:
                 max_tokens=self._settings.chat_max_tokens,
             )
             rag_pipeline = RAGPipeline(
+                llm_client=self.llm_service.client,
                 retriever=retriever,
-                context_builder=context_builder,
-                llm_service=self.llm_service,
+                embedding_fn=self.embedding_service.embed_text,
                 reranker=reranker,
+                context_builder=context_builder,
             )
             self._chat_service = ChatService(
                 llm_service=self.llm_service,

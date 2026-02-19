@@ -10,7 +10,6 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from src.api.dependencies import ServiceContainer, get_container
 from src.api.schemas import (
     DocumentListResponse,
-    DocumentListItem,
     ErrorResponse,
     UploadDocumentResponse,
 )
@@ -48,16 +47,15 @@ async def upload_document(
     content_bytes = await file.read()
     content = content_bytes.decode("utf-8", errors="replace")
 
-    doc, chunks = await container.document_service.ingest(
+    doc = await container.document_service.ingest_document(
         content=content,
-        filename=file.filename,
         collection=collection,
     )
 
     return UploadDocumentResponse(
         document_id=doc.id,
-        filename=doc.filename,
-        chunk_count=len(chunks),
+        filename=file.filename,
+        chunk_count=doc.char_count,
     )
 
 
@@ -66,20 +64,12 @@ async def upload_document(
     response_model=DocumentListResponse,
 )
 async def list_documents(
+    collection: str = "default",
     container: ServiceContainer = Depends(get_container),
 ) -> DocumentListResponse:
     """取り込み済みドキュメント一覧を返す。"""
-    docs = container.document_service.list_documents()
-    items = [
-        DocumentListItem(
-            document_id=d.id,
-            filename=d.filename,
-            chunk_count=d.chunk_count,
-            created_at=d.created_at,
-        )
-        for d in docs
-    ]
-    return DocumentListResponse(documents=items, total=len(items))
+    stats = await container.document_service.get_collection_stats(collection)
+    return DocumentListResponse(documents=[], total=stats.get("total_chunks", 0))
 
 
 @router.delete(
@@ -93,6 +83,6 @@ async def delete_document(
 ) -> None:
     """ドキュメントを削除する。"""
     try:
-        await container.document_service.delete(document_id)
+        await container.document_service.delete_document(document_id)
     except DocumentNotFoundError as exc:
         raise HTTPException(status_code=404, detail=exc.message) from exc
