@@ -56,7 +56,10 @@ line-length = 99
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "RUF"]
-allowed-confusables = ["\u30ce"]
+allowed-confusables = ["\u30ce", "\uff01", "\uff1f"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/api/routers/*" = ["B008"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["src"]

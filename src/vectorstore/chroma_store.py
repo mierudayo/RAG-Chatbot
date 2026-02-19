@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from src.core.exceptions import CollectionNotFoundError, VectorStoreError
+from src.core.exceptions import VectorStoreError
 from src.core.logging import get_logger
 from src.models.document import DocumentChunk, DocumentMetadata, SearchResult
 from src.vectorstore.base import BaseVectorStore
@@ -101,7 +101,7 @@ class ChromaVectorStore(BaseVectorStore):
             results["ids"][0],
             results["documents"][0],
             results["metadatas"][0],
-            results["distances"][0],
+            results["distances"][0], strict=False,
         )):
             chunk = DocumentChunk(
                 id=doc_id,

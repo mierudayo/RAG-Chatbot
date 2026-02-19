@@ -6,8 +6,6 @@ tiktokenを用いてテキストのトークン数をカウントする。
 
 from __future__ import annotations
 
-from functools import lru_cache
-
 from src.core.logging import get_logger
 
 logger = get_logger(__name__)

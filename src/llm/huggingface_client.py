@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator
-from functools import lru_cache
 
 from src.core.exceptions import LLMConnectionError, LLMGenerationError
 from src.core.logging import get_logger

@@ -9,7 +9,6 @@ from collections.abc import AsyncIterator
 
 from src.core.exceptions import ChatSessionNotFoundError
 from src.core.logging import get_logger
-from src.llm.base import LLMResponse
 from src.models.chat import ChatMessage, ChatSession, MessageRole
 from src.models.document import SearchResult
 from src.rag.pipeline import RAGPipeline
@@ -35,7 +34,9 @@ class ChatService:
         self._rag = rag_pipeline
         self._sessions: dict[str, ChatSession] = {}
 
-    def create_session(self, *, rag_enabled: bool = True, collection: str = "default") -> ChatSession:
+    def create_session(
+        self, *, rag_enabled: bool = True, collection: str = "default",
+    ) -> ChatSession:
         """新しいチャットセッションを作成する。"""
         session = ChatSession(rag_enabled=rag_enabled, collection_name=collection)
         self._sessions[session.id] = session

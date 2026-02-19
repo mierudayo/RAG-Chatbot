@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from src.core.exceptions import DocumentIngestionError
 from src.core.logging import get_logger
-from src.models.document import Document, DocumentChunk, DocumentMetadata
+from src.models.document import Document, DocumentMetadata
 from src.rag.chunker import TextChunker
 from src.services.embedding_service import EmbeddingService
 from src.vectorstore.base import BaseVectorStore
@@ -63,7 +63,7 @@ class DocumentService:
             # 2. 埋め込み生成
             texts = [c.content for c in chunks]
             embeddings = await self._embedder.embed_batch(texts)
-            for chunk, emb in zip(chunks, embeddings):
+            for chunk, emb in zip(chunks, embeddings, strict=False):
                 chunk.embedding = emb
 
             # 3. ベクトルストアに登録

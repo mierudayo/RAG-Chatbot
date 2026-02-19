@@ -4,8 +4,8 @@
 """
 
 from src.llm.base import BaseLLMClient, LLMResponse
-from src.llm.ollama_client import OllamaClient
 from src.llm.huggingface_client import HuggingFaceClient
+from src.llm.ollama_client import OllamaClient
 from src.llm.openai_compatible_client import OpenAICompatibleClient
 from src.llm.prompt_templates import PromptTemplate, PromptTemplateManager
 from src.llm.token_counter import TokenCounter

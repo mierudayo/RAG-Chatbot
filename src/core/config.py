@@ -6,15 +6,14 @@ pydantic-settingsを用いて環境変数から設定を読み込む。
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
-from typing import Literal
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Environment(str, Enum):
+class Environment(StrEnum):
     """実行環境。"""
 
     DEVELOPMENT = "development"
@@ -22,7 +21,7 @@ class Environment(str, Enum):
     PRODUCTION = "production"
 
 
-class LLMProvider(str, Enum):
+class LLMProvider(StrEnum):
     """LLMプロバイダー種別。"""
 
     OLLAMA = "ollama"
@@ -30,7 +29,7 @@ class LLMProvider(str, Enum):
     OPENAI_COMPATIBLE = "openai_compatible"
 
 
-class VectorStoreType(str, Enum):
+class VectorStoreType(StrEnum):
     """ベクトルストア種別。"""
 
     CHROMA = "chroma"

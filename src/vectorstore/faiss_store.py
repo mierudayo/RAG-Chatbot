@@ -7,7 +7,6 @@ Facebook AI Similarity Search を用いた高速なベクトル検索。
 from __future__ import annotations
 
 import json
-import pickle
 from pathlib import Path
 
 import numpy as np
@@ -128,7 +127,7 @@ class FAISSVectorStore(BaseVectorStore):
         results: list[SearchResult] = []
         metadata_list = self._metadata_store.get(collection, [])
 
-        for rank, (idx, score) in enumerate(zip(indices[0], scores[0])):
+        for rank, (idx, score) in enumerate(zip(indices[0], scores[0], strict=False)):
             if idx < 0 or idx >= len(metadata_list):
                 continue
 

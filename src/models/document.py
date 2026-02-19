@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import hashlib
 import uuid
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 
 from pydantic import BaseModel, Field, computed_field
 
 
-class DocumentType(str, Enum):
+class DocumentType(StrEnum):
     """ドキュメントの種別。"""
 
     TEXT = "text"
@@ -41,7 +41,7 @@ class Document(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     content: str
     metadata: DocumentMetadata = Field(default_factory=DocumentMetadata)
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     @computed_field
     @property

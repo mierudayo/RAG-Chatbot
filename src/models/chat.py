@@ -6,13 +6,13 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class MessageRole(str, Enum):
+class MessageRole(StrEnum):
     """メッセージの送信者ロール。"""
 
     SYSTEM = "system"
@@ -26,7 +26,7 @@ class ChatMessage(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     role: MessageRole
     content: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     metadata: dict[str, str | int | float | bool] = Field(default_factory=dict)
 
     # RAGで使用されたソースチャンク
@@ -41,8 +41,8 @@ class ChatSession(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str = ""
     messages: list[ChatMessage] = Field(default_factory=list)
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     is_active: bool = True
 
     # RAG有効フラグ
@@ -63,7 +63,7 @@ class ChatSession(BaseModel):
         """
         message = ChatMessage(role=role, content=content, **kwargs)
         self.messages.append(message)
-        self.updated_at = datetime.now(timezone.utc)
+        self.updated_at = datetime.now(UTC)
         return message
 
     def get_recent_messages(self, limit: int = 20) -> list[ChatMessage]:
@@ -80,7 +80,7 @@ class ChatSession(BaseModel):
     def clear_history(self) -> None:
         """会話履歴をクリアする(システムメッセージは保持)。"""
         self.messages = [m for m in self.messages if m.role == MessageRole.SYSTEM]
-        self.updated_at = datetime.now(timezone.utc)
+        self.updated_at = datetime.now(UTC)
 
     @property
     def message_count(self) -> int:

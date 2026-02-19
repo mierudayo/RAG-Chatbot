@@ -70,7 +70,7 @@ class CrossEncoderReranker:
             pairs = [(query, r.chunk.content) for r in results]
             scores = self._model.predict(pairs)
 
-            for result, score in zip(results, scores):
+            for result, score in zip(results, scores, strict=False):
                 result.score = float(score)
         # else: 元のスコアをそのまま使用
 

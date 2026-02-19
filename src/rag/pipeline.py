@@ -99,7 +99,10 @@ class RAGPipeline:
 
         # 6. LLM応答生成
         messages = [
-            ChatMessage(role=MessageRole.SYSTEM, content=self._templates.get("system_default").template),
+            ChatMessage(
+                role=MessageRole.SYSTEM,
+                content=self._templates.get("system_default").template,
+            ),
             ChatMessage(role=MessageRole.USER, content=prompt),
         ]
         response = await self._llm.generate(
@@ -133,7 +136,10 @@ class RAGPipeline:
         prompt = self._templates.get("rag_qa").format(context=context, question=question)
 
         messages = [
-            ChatMessage(role=MessageRole.SYSTEM, content=self._templates.get("system_default").template),
+            ChatMessage(
+                role=MessageRole.SYSTEM,
+                content=self._templates.get("system_default").template,
+            ),
             ChatMessage(role=MessageRole.USER, content=prompt),
         ]
 
