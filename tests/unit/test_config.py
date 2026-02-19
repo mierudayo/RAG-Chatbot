@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import os
-from unittest.mock import patch
-
 import pytest
+from pydantic import ValidationError
 
 from src.core.config import AppSettings, Environment, LLMProvider, VectorStoreType, get_settings
 
@@ -32,7 +30,7 @@ class TestAppSettings:
 
     def test_log_level_validation_invalid(self):
         """無効なログレベルでバリデーションエラーが発生すること。"""
-        with pytest.raises(Exception):
+        with pytest.raises((ValueError, ValidationError)):
             AppSettings(log_level="INVALID")
 
     def test_is_development_property(self, mock_settings):
@@ -50,7 +48,7 @@ class TestAppSettings:
         settings = AppSettings(rag_chunk_size=64)
         assert settings.rag_chunk_size == 64
 
-        with pytest.raises(Exception):
+        with pytest.raises((ValueError, ValidationError)):
             AppSettings(rag_chunk_size=32)
 
     def test_chat_temperature_bounds(self):

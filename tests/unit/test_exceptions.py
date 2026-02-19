@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-import pytest
-
 from src.core.exceptions import (
     AppError,
-    ChatError,
     ChatSessionNotFoundError,
     CollectionNotFoundError,
     DocumentIngestionError,
@@ -16,10 +13,8 @@ from src.core.exceptions import (
     LLMError,
     LLMGenerationError,
     LLMTokenLimitError,
-    RAGError,
     RateLimitExceededError,
     ValidationError,
-    VectorStoreError,
 )
 
 

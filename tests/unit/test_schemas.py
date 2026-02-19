@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
+from pydantic import ValidationError
 
 from src.api.schemas import (
     CreateSessionRequest,
@@ -46,7 +47,7 @@ class TestSendMessageRequest:
         assert req.temperature == 0.5
 
     def test_empty_content_rejected(self) -> None:
-        with pytest.raises(Exception):
+        with pytest.raises((ValueError, ValidationError)):
             SendMessageRequest(content="")
 
 
@@ -54,7 +55,7 @@ class TestCreateSessionResponse:
     """CreateSessionResponseのテスト。"""
 
     def test_serialization(self) -> None:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         resp = CreateSessionResponse(
             session_id="abc123",
             rag_enabled=True,
@@ -76,7 +77,7 @@ class TestMessageResponse:
         )
         msg = MessageResponse(
             message_id="m1", role="assistant",
-            content="回答です", timestamp=datetime.now(timezone.utc),
+            content="回答です", timestamp=datetime.now(UTC),
             sources=[src],
         )
         assert len(msg.sources) == 1

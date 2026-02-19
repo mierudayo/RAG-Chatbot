@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
-import time
-from datetime import datetime, timezone
-
-import pytest
+from datetime import datetime
 
 from src.models.chat import ChatMessage, ChatSession, MessageRole
-from src.models.document import Document, DocumentChunk, DocumentMetadata, DocumentType, SearchResult
+from src.models.document import (
+    Document,
+    DocumentChunk,
+    DocumentMetadata,
+    DocumentType,
+    SearchResult,
+)
 from src.models.user import User, UserPreferences
 
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import numpy as np
-import pytest
 
 from src.evaluation.metrics import (
     compute_f1,
@@ -95,19 +94,19 @@ class TestRougeL:
     """ROUGE-Lのテスト。"""
 
     def test_identical(self) -> None:
-        p, r, f1 = compute_rouge_l("hello world", "hello world")
+        _p, _r, f1 = compute_rouge_l("hello world", "hello world")
         assert abs(f1 - 1.0) < 1e-6
 
     def test_no_overlap(self) -> None:
-        p, r, f1 = compute_rouge_l("hello world", "foo bar")
+        _p, _r, f1 = compute_rouge_l("hello world", "foo bar")
         assert f1 == 0.0
 
     def test_partial_overlap(self) -> None:
-        p, r, f1 = compute_rouge_l("the cat sat on the mat", "the cat on the mat")
+        _p, _r, f1 = compute_rouge_l("the cat sat on the mat", "the cat on the mat")
         assert 0.0 < f1 < 1.0
 
     def test_empty_prediction(self) -> None:
-        p, r, f1 = compute_rouge_l("", "hello")
+        _p, _r, f1 = compute_rouge_l("", "hello")
         assert f1 == 0.0
 
 

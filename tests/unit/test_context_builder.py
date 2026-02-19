@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from src.models.document import DocumentChunk, DocumentMetadata, SearchResult
 from src.rag.context_builder import ContextBuilder
 
@@ -47,7 +45,7 @@ class TestContextBuilder:
     def test_build_with_citations(self):
         builder = ContextBuilder()
         results = [_result("テスト", "src.txt", score=0.85, rank=1)]
-        context, citations = builder.build_with_citations(results)
+        _context, citations = builder.build_with_citations(results)
         assert len(citations) == 1
         assert citations[0]["source"] == "src.txt"
         assert citations[0]["score"] == 0.85

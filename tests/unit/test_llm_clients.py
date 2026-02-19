@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, MagicMock, patch
-
 import pytest
 
-from src.llm.base import BaseLLMClient, LLMResponse
-from src.llm.ollama_client import OllamaClient
+from src.llm.base import LLMResponse
 from src.llm.huggingface_client import HuggingFaceClient
+from src.llm.ollama_client import OllamaClient
 from src.llm.openai_compatible_client import OpenAICompatibleClient
 from src.models.chat import ChatMessage, MessageRole
 

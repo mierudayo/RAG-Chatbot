@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from src.evaluation.evaluator import EvalResult, EvalSample, RAGEvaluator
 from src.evaluation.metrics import PipelineMetrics
 

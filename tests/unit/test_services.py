@@ -2,14 +2,10 @@
 
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, MagicMock, patch
-
 import pytest
 
 from src.core.config import AppSettings
 from src.core.exceptions import ChatSessionNotFoundError
-from src.llm.base import LLMResponse
-from src.models.chat import ChatMessage, MessageRole
 from src.services.chat_service import ChatService
 from src.services.embedding_service import EmbeddingService
 from src.services.llm_service import LLMService

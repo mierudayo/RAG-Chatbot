@@ -5,14 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
 from src.evaluation.benchmark import BenchmarkRunner
-from src.evaluation.evaluator import EvalResult, EvalSample, RAGEvaluator
+from src.evaluation.evaluator import EvalResult
 from src.evaluation.metrics import (
-    GenerationMetrics,
     PipelineMetrics,
-    RetrievalMetrics,
 )
 
 

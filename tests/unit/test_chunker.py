@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from src.models.document import Document, DocumentMetadata, DocumentType
 from src.rag.chunker import ChunkStrategy, TextChunker
 
@@ -40,7 +38,7 @@ class TestTextChunker:
             assert chunk.chunk_index == i
 
     def test_document_id_propagated(self):
-        chunker = TextChunker(chunk_size=50)
+        chunker = TextChunker(chunk_size=50, chunk_overlap=10)
         doc = Document(content="テスト" * 20)
         chunks = chunker.chunk_document(doc)
         assert all(c.document_id == doc.id for c in chunks)
