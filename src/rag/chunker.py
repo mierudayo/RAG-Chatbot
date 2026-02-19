@@ -7,7 +7,8 @@
 from __future__ import annotations
 
 import re
-from enum import Enum
+from enum import StrEnum
+from typing import ClassVar
 
 from src.core.logging import get_logger
 from src.models.document import Document, DocumentChunk
@@ -15,7 +16,7 @@ from src.models.document import Document, DocumentChunk
 logger = get_logger(__name__)
 
 
-class ChunkStrategy(str, Enum):
+class ChunkStrategy(StrEnum):
     """チャンキング戦略。"""
 
     RECURSIVE = "recursive"
@@ -33,7 +34,9 @@ class TextChunker:
     """
 
     # 再帰的分割で使用するセパレータ(優先度順)
-    SEPARATORS = ["\n\n", "\n", "。", ".", "！", "!", "？", "?", "、", ",", " ", ""]
+    SEPARATORS: ClassVar[list[str]] = [
+        "\n\n", "\n", "。", ".", "！", "!", "？", "?", "、", ",", " ", "",
+    ]
 
     def __init__(
         self,
@@ -41,6 +44,8 @@ class TextChunker:
         chunk_overlap: int = 64,
         strategy: ChunkStrategy = ChunkStrategy.RECURSIVE,
     ) -> None:
+        if chunk_overlap >= chunk_size:
+            chunk_overlap = chunk_size // 4
         self._chunk_size = chunk_size
         self._chunk_overlap = chunk_overlap
         self._strategy = strategy
