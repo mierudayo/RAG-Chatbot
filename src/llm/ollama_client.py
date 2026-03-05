@@ -124,7 +124,7 @@ class OllamaClient(BaseLLMClient):
         try:
             resp = await self._client.get("/api/tags")
             return resp.status_code == 200
-        except httpx.HTTPError:
+        except Exception:
             return False
 
     def get_model_name(self) -> str:

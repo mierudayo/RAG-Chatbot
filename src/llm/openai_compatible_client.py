@@ -127,7 +127,7 @@ class OpenAICompatibleClient(BaseLLMClient):
         try:
             resp = await self._client.get("/models")
             return resp.status_code == 200
-        except httpx.HTTPError:
+        except Exception:
             return False
 
     def get_model_name(self) -> str:
