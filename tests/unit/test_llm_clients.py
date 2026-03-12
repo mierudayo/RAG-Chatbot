@@ -59,7 +59,7 @@ class TestOllamaClient:
 
     @pytest.mark.asyncio
     async def test_health_check_failure(self):
-        client = OllamaClient(base_url="http://localhost:99999")
+        client = OllamaClient(base_url="http://localhost:19")
         result = await client.health_check()
         assert result is False
         await client.close()
@@ -103,7 +103,7 @@ class TestOpenAICompatibleClient:
 
     @pytest.mark.asyncio
     async def test_health_check_failure(self):
-        client = OpenAICompatibleClient(base_url="http://localhost:99999/v1")
+        client = OpenAICompatibleClient(base_url="http://localhost:19/v1")
         result = await client.health_check()
         assert result is False
         await client.close()

@@ -28,7 +28,7 @@ class TestLLMService:
 
     @pytest.mark.asyncio
     async def test_health_check(self):
-        settings = AppSettings(llm_provider="ollama", ollama_base_url="http://localhost:99999")
+        settings = AppSettings(llm_provider="ollama", ollama_base_url="http://localhost:19")
         service = LLMService(settings)
         result = await service.health_check()
         assert result["provider"] == "ollama"
